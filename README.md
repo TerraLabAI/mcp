@@ -21,7 +21,7 @@ by TerraLab, whose QGIS plugins show every day what GIS users ask for.
 | Server URL | `https://mcp.terra-lab.ai/mcp` |
 | Transport | Streamable HTTP, hosted by TerraLab |
 | Authentication | A TerraLab account, with OAuth sign-in from your agent; see [Account](#account) |
-| Tools | 24; 23 read-only, and `request_data`, which files a data request. ChatGPT also lists 16 one-step tools that split `measure` and `process_geometry` |
+| Tools | 25; 24 read-only, and `request_data`, which files a data request. ChatGPT also lists 16 one-step tools that split `measure` and `process_geometry` |
 | Coverage | Worldwide; France in more depth (cadastre, PLU, IGN aerial photos and building heights) |
 
 Made by [TerraLab](https://terra-lab.ai), which builds AI plugins for QGIS.
@@ -59,7 +59,7 @@ connector and add it again: Claude then offers the TerraLab sign-in.
 
 ## What you can ask
 
-Twenty-four tools, named by what they do. Your agent picks the tool; most tools find the place
+Twenty-five tools, named by what they do. Your agent picks the tool; most tools find the place
 themselves, so a name or an address is enough. In Claude and in clients the server cannot
 identify, six of them are left out of the tool list (`get_route`, `get_travel_times`,
 `get_satellite_index`, `french_parcels_in_area`, `zonal_statistics`, `get_forest_type`) but
@@ -91,6 +91,7 @@ still answer when called by name.
 | **Count** people in an area | `estimate_population` | "How many people live within 15 minutes' walk of Nairobi Central station?" |
 | **Check** natural risks | `get_natural_risks` | "Is 12 quai Saint-Antoine, Lyon in a flood zone?" |
 | **Type** a forest | `get_forest_type` | "Is the forest around this plot natural or planted? I need it for EUDR." |
+| **Search** the TerraLab docs and guides | `search_docs` | "How do I reproject a layer to Lambert-93 in QGIS?" |
 
 `extract_open_data` layers: buildings, roads, addresses, administrative boundaries and
 divisions, places, land use, points of interest (one `kind` such as pharmacies or schools),
