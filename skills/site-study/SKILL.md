@@ -9,14 +9,14 @@ Explicit instructions from the user take priority over this skill.
 
 ## Prerequisite
 
-This skill uses [TerraLab MCP](https://terra-lab.ai/mcp). The agent needs a connection
+This skill uses [TerraLab MCP](https://terra-lab.ai/mcp#add). The agent needs a connection
 to `https://mcp.terra-lab.ai/mcp`; installing the skill alone does not connect the server.
 If its tools are unavailable, provide the setup link and stop before claiming results.
 Use the connected tools' current input schemas; tool prefixes vary between clients.
 
-A site study makes several calls, each counting 1 on the TerraLab account (an
-`extract_open_data` call 1 per theme): put the layers around the site in one call with
-`themes`, and say how many calls the study will make before starting a long one.
+Most checks use one call on a metered TerraLab account. Each image counts 10.
+`extract_open_data` counts one per theme and its `count_only` mode counts none.
+Group up to five themes that share an area. Estimate the total before a long study.
 
 ## Steps
 
@@ -35,8 +35,8 @@ A site study makes several calls, each counting 1 on the TerraLab account (an
 |---|---|
 | Altitude of the site | `get_elevation`, `mode` `"point"` |
 | How steep the site is | `get_elevation`, `mode` `"area"`, `area` with `radius_m` 200 to 500, `interval_m` 2 to 5 |
-| Rivers, streams, lakes nearby | `extract_open_data`, `theme` `waterways`, then `water_areas`, radius 500 m to 1 km |
-| Protected areas (parks, reserves) | `extract_open_data`, `theme` `protected_areas`, radius 1 to 2 km |
+| Rivers, streams, lakes nearby | `extract_open_data` with `theme: "waterways"` and `themes: ["water_areas"]`, radius 500 m to 1 km |
+| Protected areas (parks, reserves) | `extract_open_data`, `theme` `protected_areas`, radius 1 to 2 km. For official registers, check `find_datasets` with `kind: "biodiversity"` and the area. |
 | Land use around (forest, farmland, housing) | `extract_open_data`, `theme` `landuse`, radius 300 to 500 m |
 | Access roads | `extract_open_data`, `theme` `roads`, radius 300 m |
 | Neighbouring buildings | `extract_open_data`, `theme` `buildings`, radius 100 to 300 m |
@@ -44,13 +44,14 @@ A site study makes several calls, each counting 1 on the TerraLab account (an
 | Transit stops, schools, shops (housing, retail) | `extract_open_data`, `theme` `transit_stops` or `pois` with `kind` |
 | What lies within a walk or a drive (housing, retail) | `get_travel_area`, `starts` the site, `minutes` such as `[5, 10, 15]`, `mode` |
 | Straight-line distance to a place (station, school, coast) | `measure`, `method` `"distance"` with the site and the place |
-| A recent picture of the site | `get_satellite_image`, `area` with `radius_m` 200 to 1,000 (IGN aerial photo in France, Sentinel-2 elsewhere) |
+| A recent picture of the site | `get_satellite_image`, `area` with `radius_m` 200 to 1,000. For a date range, choose `sentinel2` and give the actual scene date. For detail in mainland France, offer IGN aerial photography. |
 | Height of neighbouring buildings (France) | `french_building_heights`, `area` with `radius_m` 100 to 300 |
 | Natural risks: flood zones, clay shrink-swell, seismic zone, cavities, commune risks (France); river flood depth elsewhere | `get_natural_risks` with the same `address`, or `latitude` and `longitude` |
 | How many people live within a walk or a radius (housing, retail) | `estimate_population`, `travel` with the site, `minutes` and `mode`, or `area` with `radius_m` |
 
-Use the same site and radius in every call so the results line up. Report distances only
-when the tool returns them; otherwise say "within the radius".
+Keep the same site throughout. Give the coverage of each check when the areas differ.
+For map extracts, `radius_m` defines a square around the site. Report a distance only
+when the tool returns it.
 
 ## France: parcel and zoning
 

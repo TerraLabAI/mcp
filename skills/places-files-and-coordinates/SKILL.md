@@ -9,7 +9,7 @@ Explicit instructions from the user take priority over this skill.
 
 ## Prerequisite
 
-This skill uses [TerraLab MCP](https://terra-lab.ai/mcp). The agent needs a connection
+This skill uses [TerraLab MCP](https://terra-lab.ai/mcp#add). The agent needs a connection
 to `https://mcp.terra-lab.ai/mcp`; installing the skill alone does not connect the server.
 If its tools are unavailable, provide the setup link and stop before claiming results.
 Use the connected tools' current input schemas; tool prefixes vary between clients.
@@ -27,16 +27,17 @@ Each call counts 1 on the TerraLab account; a list of up to 100 addresses is one
 | Points with coordinates already known, to map or export | `open_gis_file` with `points` |
 | Coordinates to convert (up to 1,000 lines) | `convert_coordinates` with `text`, one per line |
 
-Convert with the tool rather than by hand or from memory, so the result comes with a map
-and files. Never pass a TerraLab download link to `open_gis_file`: list every output format
-in one call.
+Ask for all output formats in one call. If the user later needs another format,
+`open_gis_file` can read a TerraLab vector link. Hand raster links to the user directly.
 
 ## Addresses
 
 1. Add the town and country to each address when the user gave them once for the whole list.
 2. Report how many addresses were found and list the ones not found or matched loosely,
    so the user can fix them. Never place a missing address by guess.
-3. The list comes back as a CSV with latitude and longitude added, plus KML and GeoJSON.
+3. For `partial: true`, report `not_processed_count` separately. Use `retry_with` to finish
+   the pending rows only. Keep both sets of files and report how many rows each covers.
+4. The list comes back as a CSV with latitude and longitude added, plus KML and GeoJSON.
    In QGIS the CSV opens as a delimited text layer.
 
 ## Files

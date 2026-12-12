@@ -9,14 +9,14 @@ Explicit instructions from the user take priority over this skill.
 
 ## Prerequisite
 
-This skill uses [TerraLab MCP](https://terra-lab.ai/mcp). The agent needs a connection
+This skill uses [TerraLab MCP](https://terra-lab.ai/mcp#add). The agent needs a connection
 to `https://mcp.terra-lab.ai/mcp`; installing the skill alone does not connect the server.
 If its tools are unavailable, provide the setup link and stop before claiming results.
 Use the connected tools' current input schemas; tool prefixes vary between clients.
 
-Every image is one `get_satellite_image` call and counts as 10 calls on the TerraLab account.
-A call that finds no scene or fails on TerraLab's side is given back. Ask for the exact area and
-dates before the first call, so the user pays for the image they want, not for retries.
+Each image from `get_satellite_image` or scene read by `get_satellite_index` counts as
+10 calls on a metered TerraLab account. Ask for the area and dates before the first call.
+TerraLab returns calls that fail on its side or find no scene.
 
 ## Pick source, product and size
 
@@ -43,18 +43,19 @@ refused: offer a smaller radius or split it into tiles, one call each, and say w
 - When no scene meets the cloud limit, the tool takes the least cloudy one and sets
   `cloud_limit_relaxed`, or one close to the dates and sets `date_widened_days`: report either,
   since the image then has more cloud or another date than asked.
-- `no_scene` carries `retry_with` and `why`: send `retry_with` as it is once, then stop.
+- For `no_scene`, read the hint and check `retry_with` if present. Ask before changing
+  dates or coverage that matter to the user. Retry once at most.
 
 ## Before and after
 
-1. Fix one area for both images: the same `area` object, copied, so the two GeoTIFFs overlap.
-2. Call once per date window, before and after the event, with the same `product`.
-3. Report both scene dates. A pair 10 days apart in the same season shows the event; a pair
-   in different seasons also shows the season, so say so.
-4. Figures for the change (mean NDVI, share of area that lost vegetation) need index
-   statistics. If the connected tool list has `get_satellite_index`, use it for the figures.
-   Otherwise give the two NDVI GeoTIFFs and the QGIS steps below; never estimate a figure by
-   looking at the image.
+1. For figures alone, use `get_satellite_index` when listed. Supply `date` and
+   `compare_date` for a change (20 calls). Skip the separate image requests.
+2. For a series, use `date` and `end_date` (up to 12 scenes). Confirm the range first.
+3. For two images, use the same `area` and `product` in both requests so the files overlap.
+   If index statistics are unavailable, offer the NDVI files and the QGIS steps below.
+   Never estimate a figure by looking at an image.
+4. Give both actual scene dates. Mention seasonal changes and cloud cover when interpreting
+   a difference. A change between images alone cannot establish its cause.
 
 ## Reading the file in QGIS or Python
 

@@ -1,15 +1,10 @@
 # TerraLab MCP
 
-**Geodata for any place, inside your agent.** One hosted MCP server, used with your TerraLab account:
+Get map layers, elevation, routes and satellite images by asking your agent about a place.
+TerraLab returns GIS files you can open in QGIS, ArcGIS or Google Earth, with the source
+and licence for each dataset.
 
-```
-https://mcp.terra-lab.ai/mcp
-```
-
-Data about a place is spread across national portals, file formats and licences, where an agent cannot
-reach it. TerraLab MCP gives any agent geodata for any place on Earth: map data, terrain, routes, satellite
-images and French parcels, each with its source and licence, as GIS files that open as they are in QGIS or any other GIS tool. It is built
-by TerraLab, whose QGIS plugins show every day what GIS users ask for.
+[Connect your agent](https://terra-lab.ai/mcp#add) · [Browse the tools](https://terra-lab.ai/docs/mcp/tools) · [Make a first HTTP request](https://terra-lab.ai/docs/quickstart)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme-header-dark.png">
@@ -20,13 +15,13 @@ by TerraLab, whose QGIS plugins show every day what GIS users ask for.
 | --- | --- |
 | Server URL | `https://mcp.terra-lab.ai/mcp` |
 | Transport | Streamable HTTP, hosted by TerraLab |
-| Authentication | A TerraLab account, with OAuth sign-in from your agent; see [Account](#account) |
-| Tools | 25; 24 read-only, and `request_data`, which files a data request. ChatGPT also lists 16 one-step tools that split `measure` and `process_geometry` |
-| Coverage | Worldwide; France in more depth (cadastre, PLU, IGN aerial photos and building heights) |
+| Authentication | Sign in from your agent with OAuth. The ChatGPT app works without a TerraLab account. See [Account](#account). |
+| Tools | Claude lists 21 data tools. ChatGPT and HTTP list 41, including 16 individual layer operations. Only `request_data` submits a request to TerraLab. |
+| Coverage | Worldwide, with additional sources in France (cadastre, PLU, IGN aerial photos and building heights) |
 
 Made by [TerraLab](https://terra-lab.ai), which builds AI plugins for QGIS.
 
-## Start in 30 seconds
+## Connect your agent
 
 Pick your agent. It is the same URL everywhere.
 
@@ -34,17 +29,18 @@ Pick your agent. It is the same URL everywhere.
 | --- | --- |
 | **Claude Code** | `claude mcp add --transport http terralab https://mcp.terra-lab.ai/mcp` (add `--scope user` for every project) |
 | **Claude.ai, Claude Desktop** | [Add a custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=TerraLab&connectorUrl=https%3A%2F%2Fmcp.terra-lab.ai%2Fmcp) with the URL above (Settings, Connectors, Add) |
-| **ChatGPT** | [Open TerraLab in the ChatGPT app directory](https://chatgpt.com/plugins/plugin_asdk_app_6abeb2f16190819199cc1be0ed69e8d4) and add it, then type `@TerraLab` in a chat |
+| **ChatGPT** | [Open TerraLab in the ChatGPT app directory](https://chatgpt.com/plugins/terralab), click **Install plugin**, then type `@TerraLab` in a chat |
 | **Cursor** | [Add to Cursor](https://cursor.com/en/install-mcp?name=terralab&config=eyJ1cmwiOiJodHRwczovL21jcC50ZXJyYS1sYWIuYWkvbWNwIn0=), or in `~/.cursor/mcp.json`: `{"mcpServers": {"terralab": {"url": "https://mcp.terra-lab.ai/mcp"}}}` |
 | **VS Code (Copilot)** | [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=terralab&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.terra-lab.ai%2Fmcp%22%7D), or `code --add-mcp '{"name":"terralab","type":"http","url":"https://mcp.terra-lab.ai/mcp"}'` |
 | **Windsurf** | Cascade, `...`, Open MCP config file, then add `{"mcpServers": {"terralab": {"serverUrl": "https://mcp.terra-lab.ai/mcp"}}}` |
 | **Gemini CLI** | `gemini extensions install https://github.com/TerraLabAI/mcp` (server plus skills), or `gemini mcp add --transport http terralab https://mcp.terra-lab.ai/mcp` |
 | **Codex** | `codex mcp add terralab --url https://mcp.terra-lab.ai/mcp` |
 
-The first time, your agent opens the TerraLab sign-in in your browser (in Claude Code run
-`/mcp`, in Codex `codex mcp login terralab`). Then ask:
+Outside the ChatGPT app, approve the TerraLab connection in your browser. If the sign-in
+page does not open, run `/mcp` in Claude Code or `codex mcp login terralab` in Codex.
+Try a small area first.
 
-> Get the buildings within 500 m of Annecy old town as a Shapefile.
+> Get a Shapefile of buildings in a 1 km square around Annecy old town, France.
 
 Each line follows the client's own MCP documentation:
 [Claude Code](https://code.claude.com/docs/en/mcp),
@@ -59,39 +55,39 @@ connector and add it again: Claude then offers the TerraLab sign-in.
 
 ## What you can ask
 
-Twenty-five tools, named by what they do. Your agent picks the tool; most tools find the place
-themselves, so a name or an address is enough. In Claude and in clients the server cannot
-identify, six of them are left out of the tool list (`get_route`, `get_travel_times`,
-`get_satellite_index`, `french_parcels_in_area`, `zonal_statistics`, `get_forest_type`) but
-still answer when called by name.
+Most tools accept a place name or address. Claude lists 21 of the 25 tools below.
+Unidentified clients get the same list. The other four (`get_travel_times`,
+`french_parcels_in_area`, `zonal_statistics`, `get_forest_type`) still work by name in
+clients that allow it. ChatGPT and HTTP also list 16 individual operations available
+elsewhere through `measure` and `process_geometry`.
 
 | Do | Tool | Ask your agent |
 | --- | --- | --- |
-| **Extract** map layers | `extract_open_data` | "All pharmacies in Lyon as a CSV" |
-| **Find** places and addresses | `find_places` | "Put these 40 customer addresses on a map and give me the CSV with coordinates" |
-| **Read** elevation, profiles, contours | `get_elevation` | "Contour lines every 10 m and a slope map around Annecy old town" |
-| **Route** between places | `get_route` | "Cycling route from Nantes to Saint-Nazaire as a GPX, avoiding highways" |
-| **Reach** within a time | `get_travel_area` | "Everything within 10 and 20 minutes' drive of Bordeaux station" |
-| **Time** trips between many places | `get_travel_times` | "Driving time from each of our 3 warehouses to these 20 stores, as a CSV" |
-| **Measure** distances and areas | `measure` | "Area of this polygon in hectares, and a 500 m buffer around it" |
-| **Process** a layer | `process_geometry` | "Clip these buildings to the commune boundary and dissolve them by type" |
-| **See** from space | `get_satellite_image` | "Latest cloud-free NDVI of my vineyard near Saint-Émilion" |
-| **Compare** an index over time | `get_satellite_index` | "How much greener was this vineyard in July than in January, in hectares?" |
-| **Open** and convert a file | `open_gis_file` | "Turn this GPX track into a Shapefile" |
-| **Convert** coordinates | `convert_coordinates` | "Convert X 942507, Y 6538034 in Lambert 93 to GPS, and which CRS should I use in QGIS?" |
-| **Look up** a French parcel and its zone | `french_parcel` | "Which cadastral parcel and PLU zone is the town hall of Annecy on?" |
-| **List** French parcels in an area | `french_parcels_in_area` | "Every parcel within 300 m of Annecy town hall, with its PLU zone, as a GeoPackage" |
-| **Measure** French building heights | `french_building_heights` | "How tall are the buildings within 150 m of Place Bellecour, Lyon?" |
-| **Find** a dataset | `find_datasets` | "What land cover data do you have for Kenya?" |
-| **Extract** a hosted dataset | `extract_dataset` | "ESA WorldCover for 5 km around Nakuru as a GeoTIFF" |
-| **Inspect** a cloud GeoParquet | `inspect_dataset` | "What columns does the Fields of The World file have?" |
-| **Aggregate** a cloud GeoParquet | `aggregate_dataset` | "How many crop fields are in Arkansas?" |
-| **Summarise** a raster per zone | `zonal_statistics` | "Population of each commune of this district, as a CSV" |
-| **Ask** for missing data | `request_data` | "You don't have the official flood zones of Morocco? Ask TerraLab to add them." |
-| **Count** people in an area | `estimate_population` | "How many people live within 15 minutes' walk of Nairobi Central station?" |
-| **Check** natural risks | `get_natural_risks` | "Is 12 quai Saint-Antoine, Lyon in a flood zone?" |
-| **Type** a forest | `get_forest_type` | "Is the forest around this plot natural or planted? I need it for EUDR." |
-| **Search** the TerraLab docs and guides | `search_docs` | "How do I reproject a layer to Lambert-93 in QGIS?" |
+| **Extract** map layers | [`extract_open_data`](https://terra-lab.ai/docs/mcp/tools/extract_open_data) | "All pharmacies in Lyon as a CSV" |
+| **Find** places and addresses | [`find_places`](https://terra-lab.ai/docs/mcp/tools/find_places) | "Put these 40 customer addresses on a map and give me the CSV with coordinates" |
+| **Read** elevation, profiles, contours | [`get_elevation`](https://terra-lab.ai/docs/mcp/tools/get_elevation) | "Contour lines every 10 m and a slope map around Annecy old town" |
+| **Route** between places | [`get_route`](https://terra-lab.ai/docs/mcp/tools/get_route) | "Cycling route from Nantes to Saint-Nazaire as a GPX, avoiding highways" |
+| **Reach** within a time | [`get_travel_area`](https://terra-lab.ai/docs/mcp/tools/get_travel_area) | "Everything within 10 and 20 minutes' drive of Bordeaux station" |
+| **Time** trips between many places | [`get_travel_times`](https://terra-lab.ai/docs/mcp/tools/get_travel_times) | "Driving time from each of our 3 warehouses to these 20 stores, as a CSV" |
+| **Measure** distances and areas | [`measure`](https://terra-lab.ai/docs/mcp/tools/measure) | "Area of this polygon in hectares, and a 500 m buffer around it" |
+| **Process** a layer | [`process_geometry`](https://terra-lab.ai/docs/mcp/tools/process_geometry) | "Clip these buildings to the commune boundary and dissolve them by type" |
+| **See** from space | [`get_satellite_image`](https://terra-lab.ai/docs/mcp/tools/get_satellite_image) | "Latest cloud-free NDVI of my vineyard near Saint-Émilion" |
+| **Compare** an index over time | [`get_satellite_index`](https://terra-lab.ai/docs/mcp/tools/get_satellite_index) | "How much greener was this vineyard in July than in January, in hectares?" |
+| **Open** and convert a file | [`open_gis_file`](https://terra-lab.ai/docs/mcp/tools/open_gis_file) | "Turn this GPX track into a Shapefile" |
+| **Convert** coordinates | [`convert_coordinates`](https://terra-lab.ai/docs/mcp/tools/convert_coordinates) | "Convert X 942507, Y 6538034 in Lambert 93 to GPS, and which CRS should I use in QGIS?" |
+| **Look up** a French parcel and its zone | [`french_parcel`](https://terra-lab.ai/docs/mcp/tools/french_parcel) | "Which cadastral parcel and PLU zone is the town hall of Annecy on?" |
+| **List** French parcels in an area | [`french_parcels_in_area`](https://terra-lab.ai/docs/mcp/tools/french_parcels_in_area) | "Every parcel within 300 m of Annecy town hall, with its PLU zone, as a GeoPackage" |
+| **Measure** French building heights | [`french_building_heights`](https://terra-lab.ai/docs/mcp/tools/french_building_heights) | "How tall are the buildings within 150 m of Place Bellecour, Lyon?" |
+| **Find** a dataset | [`find_datasets`](https://terra-lab.ai/docs/mcp/tools/find_datasets) | "What land cover data do you have for Kenya?" |
+| **Extract** a hosted dataset | [`extract_dataset`](https://terra-lab.ai/docs/mcp/tools/extract_dataset) | "ESA WorldCover for 5 km around Nakuru as a GeoTIFF" |
+| **Inspect** a cloud GeoParquet | [`inspect_dataset`](https://terra-lab.ai/docs/mcp/tools/inspect_dataset) | "What columns does the Fields of The World file have?" |
+| **Aggregate** a cloud GeoParquet | [`aggregate_dataset`](https://terra-lab.ai/docs/mcp/tools/aggregate_dataset) | "How many crop fields are in Arkansas?" |
+| **Summarise** a raster per zone | [`zonal_statistics`](https://terra-lab.ai/docs/mcp/tools/zonal_statistics) | "Population of each commune of this district, as a CSV" |
+| **Ask** for missing data | [`request_data`](https://terra-lab.ai/docs/mcp/tools/request_data) | "You don't have the official flood zones of Morocco? Ask TerraLab to add them." |
+| **Count** people in an area | [`estimate_population`](https://terra-lab.ai/docs/mcp/tools/estimate_population) | "How many people live within 15 minutes' walk of Nairobi Central station?" |
+| **Check** natural risks | [`get_natural_risks`](https://terra-lab.ai/docs/mcp/tools/get_natural_risks) | "Is 12 quai Saint-Antoine, Lyon in a flood zone?" |
+| **Type** a forest | [`get_forest_type`](https://terra-lab.ai/docs/mcp/tools/get_forest_type) | "Is the forest around this plot natural or planted? I need it for EUDR." |
+| **Search** the TerraLab docs and guides | [`search_docs`](https://terra-lab.ai/docs/mcp/tools/search_docs) | "How do I reproject a layer to Lambert-93 in QGIS?" |
 
 `extract_open_data` layers: buildings, roads, addresses, administrative boundaries and
 divisions, places, land use, points of interest (one `kind` such as pharmacies or schools),
@@ -101,9 +97,8 @@ TerraLab MCP delivers data, figures and files to any agent. To work inside a QGI
 on your computer (styling layers, print layouts, processing chained on the project's layers),
 use [TerraLab AI Agent](https://terra-lab.ai/ai-agent), the QGIS plugin.
 
-Every result has a short text answer for the model, structured content for code (`downloads`,
-`sources` and the figures of each tool), an interactive map in clients that show one, and
-download links that build the file when opened.
+Results include text and structured data. When a tool returns files, follow the download
+links to build them. Clients with map support can also show the layers in the chat.
 
 ## Recipes
 
@@ -207,8 +202,9 @@ server above; installing a skill alone does not connect it.
 | [`files-for-qgis-and-python`](skills/files-for-qgis-and-python/SKILL.md) | Results saved to disk, loaded in QGIS, geopandas, DuckDB or R, converted to GeoParquet |
 | [`licence-check`](skills/licence-check/SKILL.md) | Whether a layer, map or image may be published, shared or sold, and the credit line to print |
 
-Each skill says what its calls count on your TerraLab account, so the agent plans them: one call
-counts 1, an `extract_open_data` call 1 per theme, a satellite image 10, and `count_only` none.
+Most requests use one call on your account. `extract_open_data` counts one per theme.
+Its `count_only` mode and `search_docs` count none. Each satellite image or scene used for an
+index counts 10, so a two-scene comparison counts 20. See [Usage and pricing](https://terra-lab.ai/docs/pricing).
 Each skill is checked in real Claude Code runs before release, one realistic request per skill.
 
 Install them:
@@ -238,142 +234,57 @@ these one at a time, with a town you know:
 1. `Get the buildings, roads and water areas within 1 km of the centre of Annecy, France, as one GeoPackage, and save it in ./data.`
 2. `Make contour lines every 10 m for the same area and save them in ./data too.`
 3. `Get the latest NDVI image of the same area and tell me the scene date and cloud cover.`
-4. `Write a short Python script that loads every file in ./data and prints what each holds, then tell me what credit line a published map of these layers needs.`
+4. `Write a short Python script that loads each GIS file in ./data and prints what it holds. Save the source, licence and credit line for each layer in ./data/SOURCES.md.`
 
 Then drag the files of `./data` into QGIS. `data/SOURCES.md` keeps the source and licence of each.
 
 ## Use it from code
 
-The server speaks MCP over Streamable HTTP, so any MCP client library works. A client that
-cannot run the OAuth sign-in is set up as described in
-[terra-lab.ai/docs/authentication](https://terra-lab.ai/docs/authentication).
+For a first request without an agent, follow the [HTTP quickstart](https://terra-lab.ai/docs/quickstart).
+You can inspect the [OpenAPI document](https://mcp.terra-lab.ai/v1/openapi.json) before signing in.
 
-**Python, official MCP SDK** (`pip install "mcp>=2.3"`)
+For MCP, follow [Authentication](https://terra-lab.ai/docs/authentication) in your application.
+The snippets below start **after** your client has connected to
+`https://mcp.terra-lab.ai/mcp` over Streamable HTTP. They take an authenticated client
+from your application. A URL alone will return a 401.
+
+**Python, MCP client**
 
 ```python
-import asyncio
-from mcp import Client
-
-async def main():
-    async with Client("https://mcp.terra-lab.ai/mcp") as client:
-        result = await client.call_tool(
-            "extract_open_data",
-            {"theme": "buildings", "area": {"place": "Kreuzberg, Berlin", "radius_m": 300}},
-        )
-        print(result.content[0].text)
-        for d in result.structured_content["downloads"]:
-            print(d["format"], d["url"])
-
-asyncio.run(main())
+async def buildings(client):
+    return await client.call_tool(
+        "extract_open_data",
+        {"theme": "buildings", "area": {"place": "Kreuzberg, Berlin", "radius_m": 300}},
+    )
 ```
 
-**TypeScript, official MCP SDK** (`npm i @modelcontextprotocol/sdk`)
+**TypeScript, MCP client**
 
 ```ts
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 
-const client = new Client({ name: "my-agent", version: "1.0.0" });
-await client.connect(new StreamableHTTPClientTransport(new URL("https://mcp.terra-lab.ai/mcp")));
-const result = await client.callTool({
-  name: "get_elevation",
-  arguments: { mode: "point", points: ["Mont Blanc summit"] },
-});
-console.log(result.content[0].text);
+async function elevation(client: Client) {
+  return client.callTool({
+    name: "get_elevation",
+    arguments: { mode: "point", points: ["Mont Blanc summit"] },
+  });
+}
 ```
 
 <details>
-<summary>OpenAI, Anthropic, LangGraph, Vercel AI SDK, Google ADK and others</summary>
+<summary>OpenAI, Anthropic, LangGraph, Vercel AI SDK and Google ADK</summary>
 
-**OpenAI Agents SDK** (`pip install openai-agents`)
+Use the connection your application has already authorised. Require approval for
+`request_data`, the tool that sends a request to TerraLab.
 
-```python
-from agents import Agent, Runner
-from agents.mcp import MCPServerStreamableHttp
-
-async with MCPServerStreamableHttp(
-    name="terralab", params={"url": "https://mcp.terra-lab.ai/mcp", "timeout": 120},
-    client_session_timeout_seconds=300,
-) as terralab:
-    agent = Agent(name="GIS assistant", mcp_servers=[terralab])
-    print((await Runner.run(agent, "Roads of Nairobi CBD as GeoJSON")).final_output)
-```
-
-**OpenAI Responses API** (OpenAI calls the server for you)
-
-```python
-from openai import OpenAI
-
-response = OpenAI().responses.create(
-    model="gpt-5.5",
-    tools=[{
-        "type": "mcp",
-        "server_label": "terralab",
-        "server_url": "https://mcp.terra-lab.ai/mcp",
-        "require_approval": "never",
-    }],
-    input="Contour lines every 10 m around Annecy old town, as GeoJSON.",
-)
-print(response.output_text)
-```
-
-**Anthropic Messages API, MCP connector**
-
-```python
-import anthropic
-
-response = anthropic.Anthropic().beta.messages.create(
-    model="claude-opus-5-5",
-    max_tokens=2000,
-    betas=["mcp-client-2025-11-20"],
-    mcp_servers=[{"type": "url", "url": "https://mcp.terra-lab.ai/mcp", "name": "terralab"}],
-    tools=[{"type": "mcp_toolset", "mcp_server_name": "terralab"}],
-    messages=[{"role": "user", "content": "Which cadastral parcel is at 12 rue de la Paix, Annecy?"}],
-)
-```
-
-**LangChain / LangGraph** (`pip install langchain-mcp-adapters langchain`)
-
-```python
-from langchain.agents import create_agent
-from langchain_mcp_adapters.client import MultiServerMCPClient
-
-client = MultiServerMCPClient(
-    {"terralab": {"url": "https://mcp.terra-lab.ai/mcp", "transport": "streamable_http"}}
-)
-tools = await client.get_tools()
-agent = create_agent("openai:gpt-5.5", tools)
-```
-
-**Vercel AI SDK** (`npm i ai @ai-sdk/mcp`)
-
-```ts
-import { createMCPClient } from "@ai-sdk/mcp";
-
-const terralab = await createMCPClient({
-  transport: { type: "http", url: "https://mcp.terra-lab.ai/mcp" },
-});
-const tools = await terralab.tools(); // pass to generateText / streamText
-```
-
-**Google ADK** (`pip install "google-adk[mcp]"`; without the `mcp` extra, `McpToolset` does not import)
-
-```python
-from google.adk.agents import LlmAgent
-from google.adk.tools.mcp_tool import McpToolset
-from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
-
-root_agent = LlmAgent(
-    model="gemini-flash-latest", name="gis_assistant",
-    tools=[McpToolset(connection_params=StreamableHTTPConnectionParams(
-        url="https://mcp.terra-lab.ai/mcp", timeout=120))],
-)
-```
-
-Other frameworks take the same URL as a Streamable HTTP server: CrewAI
-(`mcps=["https://mcp.terra-lab.ai/mcp"]`), Pydantic AI (`MCPToolset(url)`), LlamaIndex
-(`BasicMCPClient(url)`), Mastra (`MCPClient` with `url: new URL(...)`), smolagents
-(`MCPClient({"url": ..., "transport": "streamable-http"})`). We have not run these five yet.
+| Framework | How to connect |
+| --- | --- |
+| OpenAI Agents SDK | Use the authenticated Streamable HTTP connection in `MCPServerStreamableHttp`, then pass that server to the agent in `mcp_servers`. |
+| OpenAI Responses API | Supply an authorised remote MCP tool in `tools`. This client is separate from the ChatGPT app. |
+| Anthropic Messages API | Give the authorised TerraLab connection a name in `mcp_servers`. Use that name in the matching `mcp_toolset`. |
+| LangChain / LangGraph | Configure a Streamable HTTP connection in `MultiServerMCPClient` with your application's request headers, then call `get_tools()`. |
+| Vercel AI SDK | Give `createMCPClient` your authenticated HTTP transport. Pass the tools from `await client.tools()` to the model. |
+| Google ADK | Use `StreamableHTTPConnectionParams` with your application's request headers in `McpToolset`. |
 
 </details>
 
@@ -422,23 +333,27 @@ West Europe and deleted within 35 days. Full text:
 
 ## Account
 
-TerraLab needs a TerraLab account.
+The ChatGPT app works without a TerraLab account. For other agents, approve the
+OAuth connection in the browser. For code, follow [Authentication](https://terra-lab.ai/docs/authentication).
+This plugin and its skills read no credentials from your machine.
 
-- **In an agent**: the first call opens the TerraLab sign-in in your browser (OAuth). Approve
-  the access once; your agent keeps the connection.
-- **From code**: see [terra-lab.ai/docs/authentication](https://terra-lab.ai/docs/authentication).
-  This plugin and its skills read no key, token or other credential from your machine.
+| What happened | What to do |
+| --- | --- |
+| No tools after connecting | [Check your client's setup](https://terra-lab.ai/docs/mcp). Installing skills alone does not connect the server. |
+| `access_revoked` | [Reconnect your agent](https://terra-lab.ai/mcp#add). |
+| `balance_required` | Check your [included calls and balance](https://terra-lab.ai/dashboard/mcp). You can add credit or wait for the next monthly reset. |
+| `rate_limited` or `daily_limit` | Wait for the delay or reset time in the response. |
+| `invalid_input` | Check the tool parameters before trying again. An invalid input still counts. |
 
-Each account has a number of calls included every month. Past it, a call returns
-`balance_required` with a link to the account page; `rate_limited` means too many calls in one
-minute. A call that fails on TerraLab's side or finds nothing does not count.
+See [Errors and rate limits](https://terra-lab.ai/docs/errors). A request that fails
+on TerraLab's side or finds nothing does not count.
 
 ## Links
 
-- Setup page for every agent: https://terra-lab.ai/mcp
-- Terms of use: https://terra-lab.ai/terms-of-use
-- Privacy policy: https://terra-lab.ai/privacy-policy#ai-assistants
-- Support: https://terra-lab.ai/support or yvann.barbot@terra-lab.ai
+- [Setup for every agent](https://terra-lab.ai/mcp#add)
+- [API and MCP terms](https://terra-lab.ai/legal/api-terms)
+- [Privacy policy](https://terra-lab.ai/privacy-policy#ai-assistants)
+- [Contact support](https://terra-lab.ai/support)
 
 This repository holds the plugin packages (Claude, Cursor, Gemini CLI) and the skills. The server itself is hosted by TerraLab and is not in this repository. The Claude
 marketplace ID stays `terralab-ai-apps` so existing install commands keep working.

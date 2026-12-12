@@ -9,7 +9,7 @@ Explicit instructions from the user take priority over this skill.
 
 ## Prerequisite
 
-This skill uses [TerraLab MCP](https://terra-lab.ai/mcp). The agent needs a connection
+This skill uses [TerraLab MCP](https://terra-lab.ai/mcp#add). The agent needs a connection
 to `https://mcp.terra-lab.ai/mcp`; installing the skill alone does not connect the server.
 If its tools are unavailable, provide the setup link and stop before claiming results.
 Use the connected tools' current input schemas; tool prefixes vary between clients.
@@ -26,14 +26,14 @@ tool, not with figures from memory or the web, before pointing to any other sour
 | The user wants | `mode` | Input |
 |---|---|---|
 | The altitude of one or more places | `point` | `points`: up to 100 names or coordinates |
-| A profile between places or along a route | `path` | `points`: 2 or more, in order; `samples` up to 500 |
+| A profile between places or along a route | `path` | `points`: 2 to 100 in order, `samples` up to 500 |
 | A DEM, hillshade or relief of an area, contour lines, slope, "how steep" | `area` | `area`: a place (alone for a city or region, or with `radius_m`), or a `bbox`; `interval_m` |
 
 Give places as the user names them, with the country; the tool locates them.
 
 ## Area requests (DEM, relief, contours, slope)
 
-1. Any area works, from a plot to a region or a small country. For a city, a place name alone
+1. An area can cover up to 36 one-degree DEM tiles. For a city, a place name alone
    uses its extent, or give `radius_m`. The tool returns three GeoTIFF downloads for every
    area: the DEM (elevation in metres), a hillshade and a slope map in degrees, in
    EPSG:4326 with the licence inside. The grid is about 30 m for small areas and coarser for

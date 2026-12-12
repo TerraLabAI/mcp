@@ -9,7 +9,7 @@ Explicit instructions from the user take priority over this skill.
 
 ## Prerequisite
 
-This skill uses [TerraLab MCP](https://terra-lab.ai/mcp). The agent needs a connection
+This skill uses [TerraLab MCP](https://terra-lab.ai/mcp#add). The agent needs a connection
 to `https://mcp.terra-lab.ai/mcp`; installing the skill alone does not connect the server.
 If its tools are unavailable, provide the setup link and stop before claiming results.
 Use the connected tools' current input schemas; tool prefixes vary between clients.
@@ -22,11 +22,11 @@ link rebuilds its file from the same call and counts no extra call.
 
 1. Several layers of one area: one `extract_open_data` call with `theme` plus `themes` (5 at
    most) returns one GeoPackage with a layer per theme. It counts 1 call per theme.
-2. Formats: a GeoPackage always comes with `extract_open_data` and `extract_dataset`; add
+2. Vector formats: for a layer from `extract_open_data` or `extract_dataset`, request
    `shapefile`, `csv` or `geojson` in `formats` in the same call. Rasters (`get_elevation`
    areas, `get_satellite_image`, raster datasets) come as GeoTIFF.
-3. Never feed a download link to another TerraLab tool except `process_geometry` and
-   `zonal_statistics`, which take a TerraLab link to clip, buffer, measure or summarise that layer.
+3. Use `open_gis_file` for a later conversion of a TerraLab vector link and
+   `process_geometry` to clip or buffer a layer. Download raster links directly.
 
 ## Save the files
 
