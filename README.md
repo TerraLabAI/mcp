@@ -1,8 +1,18 @@
-# TerraLab MCP
+# TerraLab MCP: a GIS MCP server for Claude, ChatGPT and Cursor
 
-Get map layers, elevation, routes and satellite images by asking your agent about a place.
-TerraLab returns GIS files you can open in QGIS, ArcGIS or Google Earth, with the source
-and licence for each dataset.
+TerraLab MCP is a hosted geospatial MCP server: you paste one URL and install nothing. Ask about
+a place, and your agent finds the address, reads the elevation, maps the area you can reach in
+10 minutes or cuts a layer out of OpenStreetMap. You get a GIS file with its source and licence.
+
+| You ask | It returned, on 22 December 2026 |
+| --- | --- |
+| What is the address at 48.8584, 2.2945? | 5 Avenue Anatole France, 75007 Paris |
+| How high is 35.687, -105.9378? | 2,136 m, in Santa Fe. The USGS service says 2,133 m |
+| How far can I walk in 5, 10 and 15 minutes from Lyon Part-Dieu? | 0.37, 1.51 and 3.49 km², as three polygons |
+| Convert this KML to a Shapefile in Lambert-93 | A Shapefile in EPSG:2154, accents intact |
+| Which parcel is at 1 Esplanade de l'Hôtel de Ville, Annecy? | 74010000BY0186, 1,038 m², zone Uah |
+
+[See each request and its answer](https://terra-lab.ai/docs/mcp/tools)
 
 [Connect your agent](https://terra-lab.ai/mcp#add) · [Browse the tools](https://terra-lab.ai/docs/mcp/tools) · [Make a first HTTP request](https://terra-lab.ai/docs/quickstart)
 
