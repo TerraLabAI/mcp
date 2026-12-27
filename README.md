@@ -17,16 +17,16 @@ a place, and your agent finds the address, reads the elevation, maps the area yo
 [Connect your agent](https://terra-lab.ai/mcp#add) · [Browse the tools](https://terra-lab.ai/docs/mcp/tools) · [Make a first HTTP request](https://terra-lab.ai/docs/quickstart)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-header-dark.png">
-  <img alt="Four real TerraLab answers of 2026-10-24: 877 buildings in Annecy, contour lines around Chamonix, 5, 10 and 15 minute walking areas from Shibuya Station, and an NDVI image of Saint-Émilion" src="assets/readme-header.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://terra-lab.ai/images/mcp/readme-header-dark.png">
+  <img alt="Four real TerraLab answers of 2026-10-24: 877 buildings in Annecy, contour lines around Chamonix, 5, 10 and 15 minute walking areas from Shibuya Station, and an NDVI image of Saint-Émilion" src="https://terra-lab.ai/images/mcp/readme-header.png">
 </picture>
 
 | | |
 | --- | --- |
 | Server URL | `https://mcp.terra-lab.ai/mcp` |
 | Transport | Streamable HTTP, hosted by TerraLab |
-| Authentication | Sign in from your agent with OAuth. The ChatGPT app works without a TerraLab account. See [Account](#account). |
-| Tools | Claude lists 21 data tools. ChatGPT and HTTP list 41, including 16 individual layer operations. Only `request_data` submits a request to TerraLab. |
+| Authentication | Sign in once from your agent with OAuth. See [Account](#account). |
+| Tools | Claude lists 25 data tools. ChatGPT and HTTP list 41, including 16 individual layer operations. Only `request_data` submits a request to TerraLab. |
 | Coverage | Worldwide, with additional sources in France (cadastre, PLU, IGN aerial photos and building heights) |
 
 Made by [TerraLab](https://terra-lab.ai), which builds AI plugins for QGIS.
@@ -65,10 +65,8 @@ connector and add it again: Claude then offers the TerraLab sign-in.
 
 ## What you can ask
 
-Most tools accept a place name or address. Claude lists 21 of the 25 tools below.
-Unidentified clients get the same list. The other four (`get_travel_times`,
-`french_parcels_in_area`, `zonal_statistics`, `get_forest_type`) still work by name in
-clients that allow it. ChatGPT and HTTP also list 16 individual operations available
+Most tools accept a place name or address. Claude and unidentified clients list the 25 tools below.
+ChatGPT and HTTP also list 16 individual operations available
 elsewhere through `measure` and `process_geometry`.
 
 | Do | Tool | Ask your agent |
@@ -343,8 +341,7 @@ West Europe and deleted within 35 days. Full text:
 
 ## Account
 
-The ChatGPT app works without a TerraLab account. For other agents, approve the
-OAuth connection in the browser. For code, follow [Authentication](https://terra-lab.ai/docs/authentication).
+Approve the OAuth connection in the browser the first time your agent asks. For code, follow [Authentication](https://terra-lab.ai/docs/authentication).
 This plugin and its skills read no credentials from your machine.
 
 | What happened | What to do |

@@ -17,7 +17,7 @@ claiming any result. Installing this skill does not connect the server.
 
 Authentication:
 
-- The hosted connector uses a TerraLab account. The ChatGPT app can work without sign-in.
+- The hosted connector uses a TerraLab account.
   When the server answers `401` with a
   `WWW-Authenticate: Bearer resource_metadata=...` challenge, the MCP client runs the OAuth
   sign-in in the browser (`/mcp` in Claude Code, `codex mcp login terralab` in Codex). The
