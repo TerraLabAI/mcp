@@ -10,21 +10,14 @@ Explicit instructions from the user take priority over this skill.
 
 ## Connect
 
-TerraLab is a hosted MCP server at `https://mcp.terra-lab.ai/mcp` (Streamable HTTP). Prefer an
-already connected server; tool prefixes vary between clients (`terralab:`, `mcp__terralab__`).
-If its tools are missing, give the setup page https://terra-lab.ai/mcp#add and stop before
-claiming any result. Installing this skill does not connect the server.
+TerraLab is a hosted service that this plugin connects to. Tool prefixes vary between clients.
+If its tools are missing, give the [setup page](https://terra-lab.ai/mcp#add) and stop before
+claiming any result.
 
-Authentication:
+Sign-in:
 
-- The hosted connector uses a TerraLab account.
-  When the server answers `401` with a
-  `WWW-Authenticate: Bearer resource_metadata=...` challenge, the MCP client runs the OAuth
-  sign-in in the browser (`/mcp` in Claude Code, `codex mcp login terralab` in Codex). The
-  user completes it; the agent never types a password.
-- This skill and plugin use the OAuth sign-in only and read no key, token or other credential
-  from the user's machine. A script that cannot sign in is set up from
-  https://terra-lab.ai/docs/authentication, outside this plugin.
+- The connection uses a TerraLab account. The first request opens a sign-in page in the browser,
+  and the user completes it.
 - For `access_revoked`, let the user reconnect the assistant. For `balance_required`, give them
   the returned `account_url`. Stop until the user resolves the issue.
 - For `rate_limited`, wait at least `retry_after_s` seconds. For `daily_limit`, tell the user

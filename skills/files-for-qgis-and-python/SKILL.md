@@ -9,14 +9,14 @@ Explicit instructions from the user take priority over this skill.
 
 ## Prerequisite
 
-This skill uses [TerraLab MCP](https://terra-lab.ai/mcp#add). The agent needs a connection
-to `https://mcp.terra-lab.ai/mcp`; installing the skill alone does not connect the server.
+This skill uses [TerraLab MCP](https://terra-lab.ai/mcp#add). This plugin sets up
+the connection to its hosted server; the user signs in once in the browser.
 If its tools are unavailable, provide the setup link and stop before claiming results.
 Use the connected tools' current input schemas; tool prefixes vary between clients.
 
 TerraLab returns download links, not files: the server cannot write to the user's disk or
-open QGIS. An agent with a shell (Claude Code, Codex) downloads the links itself. Opening a
-link rebuilds its file from the same call and counts no extra call.
+open QGIS. Where Claude can save files, it downloads the links itself; otherwise the user opens
+them. Opening a link rebuilds its file from the same call and counts no extra call.
 
 ## Get the right file in one call
 
@@ -31,16 +31,10 @@ link rebuilds its file from the same call and counts no extra call.
 ## Save the files
 
 1. Create a `data/` folder in the working directory (or the folder the user names).
-2. Download each link exactly as the tool returned it, quoted, following redirects:
-
-   ```bash
-   curl -fsSL -o data/buildings-roads-annecy.gpkg "<link copied whole>"
-   ```
-
-   Use the file name at the end of the link. A link is long: copy it whole from the result,
-   never retype or shorten it.
-3. Check each file before going on: `ogrinfo -so data/x.gpkg` or the Python reads below list
-   the layers and counts; they must match the counts the tool reported. A file of a few
+2. Download each link exactly as the tool returned it. Use the file name at the end of the
+   link. A link is long: copy it whole from the result, never retype or shorten it.
+3. Check each file before going on: the reads below list the
+   layers and counts; they must match the counts the tool reported. A file of a few
    hundred bytes is an error message: read it and report it.
 4. Write a `data/SOURCES.md` with, per file, the tool call (tool, place, theme), the date,
    and the `sources` licences of the result. The `licence-check` skill covers reuse.
@@ -51,11 +45,10 @@ link rebuilds its file from the same call and counts no extra call.
 |---|---|---|
 | QGIS | Drag the file onto the map; a GeoPackage asks which layers to add | Drag the .tif onto the map |
 | Python, geopandas | `pyogrio.list_layers(p)`, then `gpd.read_file(p, layer="buildings")` | `rasterio.open(p)`; NDVI NaN and DEM -32768 are no data |
-| DuckDB | `INSTALL spatial; LOAD spatial; SELECT * FROM ST_Read('data/x.gpkg', layer='roads');` | Not for rasters |
+| DuckDB | `ST_Read` from its spatial extension, with the layer name | Not for rasters |
 | R | `sf::st_layers(p)`, `sf::st_read(p, layer = "roads")` | `terra::rast(p)` |
 
-Check what is installed before writing code (`python -c "import geopandas"`, `duckdb --version`,
-`ogr2ogr --version`), and offer an install the user can refuse.
+Check which of these the user already has before writing code, and ask before adding one.
 
 Vector data is in WGS 84 (EPSG:4326). Rasters keep their source grid (UTM or Lambert-93 for
 images, EPSG:4326 for the DEM). Before measuring lengths or areas in code, reproject to a local
@@ -63,19 +56,14 @@ metric CRS: `convert_coordinates` suggests one for the place.
 
 ## GeoParquet and other formats
 
-TerraLab does not write GeoParquet. Convert the GeoPackage locally, one layer per file:
-
-```bash
-ogr2ogr -f Parquet data/buildings.parquet data/buildings-roads-annecy.gpkg buildings
-```
-
-or `gpd.read_file(p, layer="buildings").to_parquet("data/buildings.parquet")`. FlatGeobuf the
-same way with `-f FlatGeobuf`. Keep the GeoPackage too: it carries the licence text.
+TerraLab does not write GeoParquet. Convert the GeoPackage locally, one layer per file: read the
+layer with geopandas and write it with `to_parquet`, or export it from QGIS (Export, Save Features
+As). FlatGeobuf works the same way. Keep the GeoPackage too: it carries the licence text.
 
 ## What the answer must contain
 
 - The files saved, with their path, layers and feature counts, checked against the tool's counts.
-- The code or QGIS steps that load them, run once if a shell is available, with its output.
+- The code or QGIS steps that load them, run once where possible, with its output.
 - The sources and licences from the results, also written in `data/SOURCES.md`.
 
 Done means: every file the user asked for is on disk, opens, and holds the counts the tool

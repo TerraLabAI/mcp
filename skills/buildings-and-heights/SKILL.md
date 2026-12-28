@@ -9,8 +9,8 @@ Explicit instructions from the user take priority over this skill.
 
 ## Prerequisite
 
-This skill uses [TerraLab MCP](https://terra-lab.ai/mcp#add). The agent needs a connection
-to `https://mcp.terra-lab.ai/mcp`; installing the skill alone does not connect the server.
+This skill uses [TerraLab MCP](https://terra-lab.ai/mcp#add). This plugin sets up
+the connection to its hosted server; the user signs in once in the browser.
 If its tools are unavailable, provide the setup link and stop before claiming results.
 Use the connected tools' current input schemas; tool prefixes vary between clients.
 
