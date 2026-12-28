@@ -1,9 +1,21 @@
 # TerraLab for Claude
 
-Geodata for any place in the world, inside Claude: buildings, roads, addresses, boundaries,
-terrain, routes, travel-time areas and satellite images, plus parcels and building heights in
-France. Each answer shows a map, names its source and licence, and gives files for any GIS tool:
-GeoPackage, Shapefile, GeoJSON, KML, CSV or GeoTIFF.
+Get GIS data for any place on Earth, as a map and a file you can keep. Name the data and the
+place: TerraLab cuts it to your area.
+
+Data you can get:
+
+- Buildings, addresses, shops, schools, hospitals
+- Roads, railways, public transport, power lines
+- Elevation, slope, contour lines, sea floor depth
+- Satellite images by date, NDVI
+- Land cover, land use, forest, soil
+- Rivers, lakes, wetlands, flood zones
+- Population, temperature, rainfall, wind, sun
+- Boundaries and protected areas
+- In France: land parcels, zoning, aerial photos
+
+Files come as GeoPackage, Shapefile, GeoJSON, KML, CSV or GeoTIFF, with their source and licence.
 
 ## What is inside
 
@@ -23,8 +35,8 @@ GeoPackage, Shapefile, GeoJSON, KML, CSV or GeoTIFF.
 - TerraLab receives the places, files and values you send in a request. See the
   [privacy policy](https://terra-lab.ai/privacy-policy#ai-assistants).
 - Results are approximate and not for navigation, surveying or legal boundaries.
-- Data comes from Overture Maps, OpenStreetMap, Copernicus, IGN and other open sources. Each
-  answer names the ones it used.
+- Sources include OpenStreetMap, Sentinel-2, Copernicus and, for France, IGN. Each answer
+  names the ones it used.
 
 [Documentation](https://terra-lab.ai/docs/mcp) · [Support](https://terra-lab.ai/support) ·
 [Terms](https://terra-lab.ai/terms-of-use)
