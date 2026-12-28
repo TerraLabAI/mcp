@@ -26,7 +26,7 @@ that finds nothing or fails on TerraLab's side is given back.
 | Buildings plus roads or land use of the same area | `extract_open_data` with `theme` and `themes` | one GeoPackage, a layer per theme |
 
 Outside France, heights come only with the footprints that carry `height` or `num_floors`
-(Overture Maps, from OpenStreetMap and national sources); say how many of the buildings
+(from OpenStreetMap and national sources); say how many of the buildings
 returned have one, and never fill the others with a guess such as 3 m per floor unless the
 user asks for that estimate and you label it.
 
@@ -54,8 +54,7 @@ user asks for that estimate and you label it.
 - The download links exactly as the tool returned them. Copy each one whole; never retype,
   shorten or rebuild a link, since one changed character breaks it.
 - The sources and licences as the tool returns them: IGN BD TOPO (Licence Ouverte 2.0) in
-  France; Overture Maps elsewhere, whose buildings mix OpenStreetMap (ODbL), Microsoft and
-  Google footprints. For reuse or publication, the `licence-check` skill gives the conditions.
+  France; elsewhere, the credits each result lists, quoted whole. For reuse or publication, the `licence-check` skill gives the conditions.
 - Footprints crossing the edge of the area come whole: say so when counting.
 
 Done means: the footprints or heights were returned for the right place, with counts, the

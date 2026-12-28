@@ -1,6 +1,6 @@
 ---
 name: licence-check
-description: Checks whether geodata from TerraLab may be reused for a given purpose, and writes the attribution to paste. Covers internal analysis, a published map or report, redistributing the data itself, a commercial product, and mixing sources, for OpenStreetMap (ODbL), Overture Maps, Copernicus (Sentinel-2, DEM), IGN and Etalab, Creative Commons and catalogue datasets. Use when someone asks whether they can use, publish, share or sell a layer, a map or an image, what licence or credit a dataset needs, or how to cite the sources.
+description: Checks whether geodata from TerraLab may be reused for a given purpose, and writes the attribution to paste. Covers internal analysis, a published map or report, redistributing the data itself, a commercial product, and mixing sources, for OpenStreetMap (ODbL), Copernicus (Sentinel-2, DEM), IGN and Etalab, Creative Commons and catalogue datasets. Use when someone asks whether they can use, publish, share or sell a layer, a map or an image, what licence or credit a dataset needs, or how to cite the sources.
 ---
 
 # Licence check
@@ -37,8 +37,8 @@ no call. A `find_datasets` call with `ids` to read a catalogue dataset's licence
 
 | Family, as the result names it | Internal use | Map, report, image shown | Data shared or published | Sold in a product |
 |---|---|---|---|---|
-| ODbL 1.0 (OpenStreetMap, most Overture themes) | Yes | Yes, with "© OpenStreetMap contributors" | Yes, under ODbL, with the licence; a derived database stays ODbL | Yes, same conditions |
-| CDLA Permissive 2.0 (Overture places) | Yes | Yes, nothing required on results | Yes, with the licence text | Yes |
+| ODbL 1.0 (OpenStreetMap and layers built on it) | Yes | Yes, with "© OpenStreetMap contributors" | Yes, under ODbL, with the licence; a derived database stays ODbL | Yes, same conditions |
+| CDLA Permissive 2.0 (some places layers) | Yes | Yes, nothing required on results | Yes, with the licence text | Yes |
 | CC BY 4.0, Licence Ouverte 2.0 (Etalab, IGN, French cadastre) | Yes | Yes, with the credit and date | Yes, with the credit | Yes, with the credit |
 | Copernicus data terms (Sentinel-2, Copernicus DEM) | Yes | Yes, with "Contains modified Copernicus Sentinel data YEAR" or the DEM credit | Yes, with the credit | Yes, with the credit |
 | CC BY-SA | Yes | Yes, with the credit | Yes, under CC BY-SA | Yes, under CC BY-SA |

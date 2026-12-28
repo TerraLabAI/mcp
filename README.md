@@ -1,8 +1,26 @@
 # TerraLab MCP: a GIS MCP server for Claude, ChatGPT and Cursor
 
-TerraLab MCP is a hosted geospatial MCP server: you paste one URL and install nothing. Ask about
-a place, and your agent finds the address, reads the elevation, maps the area you can reach in
-10 minutes or cuts a layer out of OpenStreetMap. You get a GIS file with its source and licence.
+Get GIS data for any place on Earth, as a map and a GIS file you can keep, with its source and
+licence. For planners, GIS analysts, consultants and developers.
+
+TerraLab MCP is a hosted geospatial MCP server: you paste one URL, install nothing and sign in once.
+
+[Connect your agent](https://terra-lab.ai/mcp#add) · [Browse the tools](https://terra-lab.ai/docs/mcp/tools) · [Make a first HTTP request](https://terra-lab.ai/docs/quickstart)
+
+Data you can get:
+
+- Buildings, addresses, shops, schools, hospitals
+- Roads, railways, public transport, power lines
+- Elevation, slope, contour lines, sea floor depth
+- Satellite images by date, NDVI
+- Land cover, land use, forest, soil
+- Rivers, lakes, wetlands, flood zones
+- Population, temperature, rainfall, wind, sun
+- Boundaries and protected areas
+- In France: land parcels, zoning, aerial photos
+
+Sources include OpenStreetMap, Sentinel-2, Copernicus and, for France, IGN.
+You can also search thousands of open datasets by place and topic.
 
 | You ask | It returned, on 22 December 2026 |
 | --- | --- |
@@ -12,9 +30,11 @@ a place, and your agent finds the address, reads the elevation, maps the area yo
 | Convert this KML to a Shapefile in Lambert-93 | A Shapefile in EPSG:2154, accents intact |
 | Which parcel is at 1 Esplanade de l'Hôtel de Ville, Annecy? | 74010000BY0186, 1,038 m², zone Uah |
 
-[See each request and its answer](https://terra-lab.ai/docs/mcp/tools)
+Each answer took one call. [See each request and its answer](https://terra-lab.ai/docs/mcp/tools)
 
-[Connect your agent](https://terra-lab.ai/mcp#add) · [Browse the tools](https://terra-lab.ai/docs/mcp/tools) · [Make a first HTTP request](https://terra-lab.ai/docs/quickstart)
+**Work in QGIS?** This server answers in a chat and gives you a file. [AI Agent](https://terra-lab.ai/ai-agent),
+our QGIS plugin, works in the project you have open: it loads the data, analyses your own layers,
+styles them and prepares the print layout.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://terra-lab.ai/images/mcp/readme-header-dark.png">
@@ -46,7 +66,7 @@ Pick your agent. It is the same URL everywhere.
 | **Gemini CLI** | `gemini extensions install https://github.com/TerraLabAI/mcp` (server plus skills), or `gemini mcp add --transport http terralab https://mcp.terra-lab.ai/mcp` |
 | **Codex** | `codex mcp add terralab --url https://mcp.terra-lab.ai/mcp` |
 
-Outside the ChatGPT app, approve the TerraLab connection in your browser. If the sign-in
+Approve the TerraLab connection in your browser the first time, in ChatGPT too. If the sign-in
 page does not open, run `/mcp` in Claude Code or `codex mcp login terralab` in Codex.
 Try a small area first.
 
@@ -87,8 +107,8 @@ elsewhere through `measure` and `process_geometry`.
 | **List** French parcels in an area | [`french_parcels_in_area`](https://terra-lab.ai/docs/mcp/tools/french_parcels_in_area) | "Every parcel within 300 m of Annecy town hall, with its PLU zone, as a GeoPackage" |
 | **Measure** French building heights | [`french_building_heights`](https://terra-lab.ai/docs/mcp/tools/french_building_heights) | "How tall are the buildings within 150 m of Place Bellecour, Lyon?" |
 | **Find** a dataset | [`find_datasets`](https://terra-lab.ai/docs/mcp/tools/find_datasets) | "What land cover data do you have for Kenya?" |
-| **Extract** a hosted dataset | [`extract_dataset`](https://terra-lab.ai/docs/mcp/tools/extract_dataset) | "ESA WorldCover for 5 km around Nakuru as a GeoTIFF" |
-| **Inspect** a cloud GeoParquet | [`inspect_dataset`](https://terra-lab.ai/docs/mcp/tools/inspect_dataset) | "What columns does the Fields of The World file have?" |
+| **Extract** a hosted dataset | [`extract_dataset`](https://terra-lab.ai/docs/mcp/tools/extract_dataset) | "Land cover for 5 km around Nakuru as a GeoTIFF" |
+| **Inspect** a cloud GeoParquet | [`inspect_dataset`](https://terra-lab.ai/docs/mcp/tools/inspect_dataset) | "What columns does this crop field dataset have?" |
 | **Aggregate** a cloud GeoParquet | [`aggregate_dataset`](https://terra-lab.ai/docs/mcp/tools/aggregate_dataset) | "How many crop fields are in Arkansas?" |
 | **Summarise** a raster per zone | [`zonal_statistics`](https://terra-lab.ai/docs/mcp/tools/zonal_statistics) | "Population of each commune of this district, as a CSV" |
 | **Ask** for missing data | [`request_data`](https://terra-lab.ai/docs/mcp/tools/request_data) | "You don't have the official flood zones of Morocco? Ask TerraLab to add them." |
@@ -303,19 +323,13 @@ serve gzip when you send `Accept-Encoding: gzip` (httpx and requests do it for y
 
 Every answer names its sources and licences, and every downloaded file carries its licence.
 
-| Data | Source | Licence |
+| Data | Main sources | Licence |
 | --- | --- | --- |
-| Map layers (buildings, roads, land use, water, POIs...) | OpenStreetMap and Overture Maps | ODbL 1.0 and the licences each layer lists |
-| Geocoding | TerraLab geocoder (Photon, OpenStreetMap); in France, IGN Géoplateforme (Base Adresse Nationale) | ODbL 1.0; Licence Ouverte 2.0 |
-| Routes and travel areas | Valhalla on the TerraLab server, OpenStreetMap road network | ODbL 1.0 |
-| Elevation, contours, slope | Copernicus DEM GLO-30 | Copernicus DEM licence |
-| Satellite images | Copernicus Sentinel-2 L2A; in France, IGN orthophotos | Copernicus Sentinel data terms; Licence Ouverte 2.0 |
-| French parcels and zoning | DGFiP cadastre, Géoportail de l'Urbanisme | Licence Ouverte 2.0 |
-| French building heights | IGN BD TOPO | Licence Ouverte 2.0 |
-| Hosted catalogue datasets (land cover, boundaries, hazards, soil, climate...) | the publisher each answer names | quoted from the catalogue in each answer |
-| Population | GHS-POP 2025 (EC JRC), or WorldPop on request | CC BY 4.0; WorldPop as each answer names it |
-| Natural risks | In France, TerraLab copies of Géorisques files, refreshed weekly; elsewhere, JRC river flood maps | named in each answer |
-| Forest type | Forest Typology (ForTy) 2020 v1, Google DeepMind | named in each answer |
+| Map layers, addresses, routes and travel areas | OpenStreetMap and other open map data | ODbL 1.0 and the licences each layer lists |
+| Elevation, contours, slope | Copernicus | Copernicus DEM licence |
+| Satellite images | Sentinel-2, from Copernicus | Copernicus Sentinel data terms |
+| France: parcels, zoning, building heights, aerial photos, addresses | IGN and other French public bodies | Licence Ouverte 2.0 |
+| Land cover, population, natural risks, forest, soil, climate and the rest | Public bodies and research institutes | named in each answer |
 
 Results are approximate and not for navigation, surveying or legal boundaries.
 
